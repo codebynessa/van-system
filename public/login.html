@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Van-System Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="login-body">
+
+<div class="login-box">
+
+<h1>🚀 Van-System</h1>
+
+<input id="email" placeholder="Email">
+<input id="senha" type="password" placeholder="Senha">
+
+<button onclick="login()">Entrar</button>
+
+<p class="link" onclick="mostrarCadastro()">Criar conta</p>
+
+<div id="cadastro" style="display:none;">
+
+<input id="emailCad" placeholder="Email">
+
+<input id="senhaCad" type="password"
+placeholder="Senha"
+oninput="validarSenha()">
+
+<input id="confirmarSenha"
+type="password"
+placeholder="Confirmar senha"
+oninput="validarSenha()">
+
+<p id="msgSenha" class="erro"></p>
+
+<button onclick="cadastrar()">Cadastrar</button>
+
+</div>
+
+<p id="msg" class="erro"></p>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

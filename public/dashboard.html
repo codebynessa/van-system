@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Dashboard - Van System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <h2>🚀 Van-System</h2>
+<a onclick="abrirPerfil()">Meu perfil</a>
+
+  <a>Dashboard</a>
+  <a>Humor equipe</a>
+  <a>RH</a>
+  <a>Funcionários</a>
+  <a>Horta</a>
+
+  <hr>
+
+  <a onclick="logout()">Sair</a>
+</div>
+
+
+<!-- CONTEÚDO -->
+<div class="main">
+
+<h1 id="saudacao"></h1>
+
+<div class="cards">
+    <div id="perfilBox" class="card" style="display:none;">
+<h2>👤 Meu perfil</h2>
+
+<input id="emailPerfil">
+
+<button onclick="salvarPerfil()">Salvar</button>
+
+<p id="msgPerfil"></p>
+</div>
+
+  <div class="card">
+    <h3>👥 Usuários</h3>
+    <p id="usuarios">...</p>
+  </div>
+
+  <div class="card">
+    <h3>📋 Candidatos RH</h3>
+    <p id="candidatos">...</p>
+  </div>
+
+  <div class="card">
+    <h3>🌡 Humor hoje</h3>
+    <p id="humor">...</p>
+  </div>
+
+</div>
+
+</div>
+
+<script>
+function logout(){
+  fetch("/logout").then(()=>{
+    location="login.html";
+  });
+}
+</script>
+<script>
+
+async function carregarStats(){
+
+  // usuários
+  let r = await fetch("/stats/usuarios");
+  let d = await r.json();
+  usuarios.innerText = d.total + " cadastrados";
+
+
+  // candidatos
+  r = await fetch("/stats/candidatos");
+  d = await r.json();
+  candidatos.innerText = d.total + " candidatos";
+
+
+  // humor
+  r = await fetch("/stats/humor");
+  d = await r.json();
+  humor.innerText = d.total + " registros hoje";
+
+}
+
+carregarStats();
+
+</script>
+
+</body>
+</html>
